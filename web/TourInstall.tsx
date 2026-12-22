@@ -104,7 +104,7 @@ export function InstallList({ only, onStatus, onReady, autoStart = false, enterS
               {i.state === 'running' ? <StatusMark state="working" size={20} label={tr('Installing {name}', { name: i.title })} /> : <StatusMark state={i.state === 'present' || i.state === 'done' ? 'ok' : i.state === 'failed' ? 'error' : 'todo'} size={20} />}
             </span>
             <span className="tour-check-text">
-              <b>{i.title}</b>
+              <b>{i.title}{i.optional && ` (${tr('Optional')})`}</b>
               <span>{lineOf(i)}</span>
             </span>
             {i.optional && (i.state === 'missing' || i.state === 'failed') && ready && !shown.running && (
